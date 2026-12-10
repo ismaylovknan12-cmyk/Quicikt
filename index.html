@@ -1,0 +1,389 @@
+```html
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İşTap.az | İş Elanları</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#f4f6fb;
+color:#172033;
+}
+header{
+background:#111c35;
+color:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+.logo{font-size:27px;font-weight:bold;color:#55d6be}
+nav a{
+color:white;text-decoration:none;margin-left:22px;
+font-size:14px;
+}
+nav a:hover{color:#55d6be}
+.hero{
+background:linear-gradient(120deg,#142443,#263f70);
+color:white;text-align:center;padding:75px 20px;
+}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:18px}
+.hero p{color:#d0d9ec;line-height:1.7}
+.search{
+max-width:850px;margin:30px auto 0;
+background:white;padding:12px;border-radius:12px;
+display:flex;gap:10px;flex-wrap:wrap;
+}
+.search input,.search select{
+flex:1;min-width:150px;padding:15px;
+border:1px solid #ddd;border-radius:8px;
+font-size:14px;outline:none;
+}
+button{
+background:#16a88d;color:white;border:0;
+padding:14px 22px;border-radius:8px;
+font-weight:bold;cursor:pointer;
+}
+button:hover{background:#10836f}
+.container{max-width:1150px;margin:auto;padding:35px 20px}
+.heading{font-size:27px;margin-bottom:10px}
+.subtitle{color:#788397;margin-bottom:25px}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;margin-bottom:35px;
+}
+.category{
+background:white;padding:22px;border-radius:12px;
+text-align:center;cursor:pointer;border:1px solid #e8eaf0;
+transition:.2s;
+}
+.category:hover{border-color:#16a88d;transform:translateY(-3px)}
+.category div{font-size:30px;margin-bottom:10px}
+.category p{font-weight:bold}
+.jobs{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:18px;
+}
+.job{
+background:white;border:1px solid #e8eaf0;
+padding:23px;border-radius:13px;
+transition:.2s;
+}
+.job:hover{box-shadow:0 8px 25px #15213b12;transform:translateY(-3px)}
+.job h3{margin:13px 0 8px}
+.company{color:#718096;font-size:14px}
+.salary{color:#10977e;font-weight:bold;margin:15px 0}
+.info{color:#778397;font-size:13px;line-height:2}
+.tag{
+display:inline-block;background:#e6f8f3;
+color:#10836f;padding:6px 10px;
+border-radius:20px;font-size:12px;
+}
+.job button{width:100%;margin-top:15px}
+.empty{text-align:center;padding:35px;color:#788397;display:none}
+.add-section{
+background:#142443;color:white;text-align:center;
+padding:45px 20px;border-radius:15px;margin-top:45px;
+}
+.add-section p{color:#c5d0e3;margin:12px 0}
+.form-box{
+display:none;background:white;padding:25px;
+border-radius:13px;margin-top:20px;
+}
+.form-box input,.form-box select,.form-box textarea{
+width:100%;padding:13px;margin:8px 0 15px;
+border:1px solid #ddd;border-radius:7px;font-size:14px;
+}
+.form-box label{font-size:14px;font-weight:bold}
+.form-box textarea{height:90px}
+footer{
+background:#111c35;color:#aebbd0;
+text-align:center;padding:30px;margin-top:55px;
+}
+.modal{
+display:none;position:fixed;inset:0;
+background:#0009;z-index:10;
+justify-content:center;align-items:center;padding:15px;
+}
+.modal-content{
+background:white;color:#172033;padding:25px;
+border-radius:14px;width:100%;max-width:450px;
+max-height:90vh;overflow:auto;
+}
+.modal-content input,.modal-content textarea{
+width:100%;padding:12px;margin:10px 0;
+border:1px solid #ddd;border-radius:7px;
+}
+.close{float:right;cursor:pointer;font-size:23px}
+@media(max-width:600px){
+header{justify-content:center}
+nav a{margin:0 7px;font-size:12px}
+.hero{padding:55px 15px}
+.search{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">💼 İşTap.az</div>
+<nav>
+<a href="#home">Ana səhifə</a>
+<a href="#jobs">Vakansiyalar</a>
+<a href="#categories">Kateqoriyalar</a>
+<a href="#add">Elan yerləşdir</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Arzuladığın işi burada tap!</h1>
+<p>Minlərlə iş imkanı arasından sənə uyğun olanı seç.<br>
+Karyerana bizimlə başla!</p>
+
+<div class="search">
+<input id="searchText" placeholder="Vəzifə və ya şirkət adı...">
+
+<select id="city">
+<option value="">Bütün şəhərlər</option>
+<option>Bakı</option>
+<option>Gəncə</option>
+<option>Sumqayıt</option>
+<option>Şəki</option>
+<option>Lənkəran</option>
+</select>
+
+<button onclick="searchJobs()">İş axtar</button>
+</div>
+</section>
+
+<main class="container">
+
+<section id="categories">
+<h2 class="heading">İş kateqoriyaları</h2>
+<p class="subtitle">Sənə uyğun sahəni seç.</p>
+
+<div class="categories">
+<div class="category" onclick="filterCategory('İT')">
+<div>💻</div><p>İT və Texnologiya</p>
+</div>
+<div class="category" onclick="filterCategory('Dizayn')">
+<div>🎨</div><p>Dizayn</p>
+</div>
+<div class="category" onclick="filterCategory('Maliyyə')">
+<div>📊</div><p>Maliyyə</p>
+</div>
+<div class="category" onclick="filterCategory('Satış')">
+<div>🛍️</div><p>Satış</p>
+</div>
+<div class="category" onclick="filterCategory('Təhsil')">
+<div>📚</div><p>Təhsil</p>
+</div>
+<div class="category" onclick="filterCategory('Marketinq')">
+<div>📱</div><p>Marketinq</p>
+</div>
+</div>
+</section>
+
+<section id="jobs">
+<h2 class="heading">Son iş elanları</h2>
+<p class="subtitle">Sənin üçün seçilmiş vakansiyalar.</p>
+
+<div class="jobs" id="jobList"></div>
+<div class="empty" id="empty">Axtarışa uyğun vakansiya tapılmadı.</div>
+</section>
+
+<section class="add-section" id="add">
+<h2>Şirkətiniz üçün işçi axtarırsınız?</h2>
+<p>Vakansiyanızı əlavə edin və uyğun namizədləri tapın.</p>
+<button onclick="showForm()">+ İş elanı yerləşdir</button>
+
+<div class="form-box" id="addForm">
+<h3 style="color:#172033;margin-bottom:15px">Yeni vakansiya</h3>
+
+<label>Vəzifənin adı</label>
+<input id="newTitle" placeholder="Məsələn: Web dizayner">
+
+<label>Şirkətin adı</label>
+<input id="newCompany" placeholder="Şirkət adı">
+
+<label>Şəhər</label>
+<select id="newCity">
+<option>Bakı</option>
+<option>Gəncə</option>
+<option>Sumqayıt</option>
+<option>Şəki</option>
+<option>Lənkəran</option>
+</select>
+
+<label>Əməkhaqqı</label>
+<input id="newSalary" placeholder="Məsələn: 800-1200 AZN">
+
+<label>Kateqoriya</label>
+<select id="newCategory">
+<option>İT</option>
+<option>Dizayn</option>
+<option>Maliyyə</option>
+<option>Satış</option>
+<option>Təhsil</option>
+<option>Marketinq</option>
+</select>
+
+<label>İş haqqında məlumat</label>
+<textarea id="newDescription" placeholder="İş barədə məlumat yazın..."></textarea>
+
+<button onclick="addJob()">Elanı dərc et</button>
+<button onclick="hideForm()" style="background:#64748b">Bağla</button>
+</div>
+</section>
+
+</main>
+
+<div class="modal" id="applyModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<h2>Müraciət et</h2>
+<p id="applyTitle" style="margin-top:10px;color:#64748b"></p>
+<input id="applicant" placeholder="Ad və soyad">
+<input id="applicantEmail" type="email" placeholder="E-poçt ünvanı">
+<input id="applicantPhone" placeholder="Telefon nömrəsi">
+<textarea id="applicantMessage" placeholder="Özünüz haqqında qısa məlumat"></textarea>
+<button onclick="submitApplication()">Müraciəti göndər</button>
+</div>
+</div>
+
+<footer>
+<h2 style="color:#55d6be">💼 İşTap.az</h2>
+<p style="margin-top:12px">Arzuladığın işə bir addım daha yaxın!</p>
+<p style="margin-top:15px">© 2026 İşTap.az. Bütün hüquqlar qorunur.</p>
+</footer>
+
+<script>
+let jobs=[
+{title:"Frontend proqramçı",company:"Tech Solutions",city:"Bakı",salary:"1500-2000 AZN",category:"İT",description:"HTML, CSS və JavaScript bilikləri olan əməkdaş axtarılır."},
+{title:"Qrafik dizayner",company:"Creative Studio",city:"Bakı",salary:"800-1200 AZN",category:"Dizayn",description:"Photoshop və Illustrator bilikləri tələb olunur."},
+{title:"Mühasib",company:"Finance Group",city:"Sumqayıt",salary:"900-1300 AZN",category:"Maliyyə",description:"Mühasibatlıq sahəsində təcrübəsi olan namizəd tələb olunur."},
+{title:"Satış meneceri",company:"Market Plus",city:"Gəncə",salary:"700-1100 AZN",category:"Satış",description:"Ünsiyyət bacarığı yüksək olan əməkdaş axtarılır."},
+{title:"İngilis dili müəllimi",company:"Education Center",city:"Bakı",salary:"600-1000 AZN",category:"Təhsil",description:"İngilis dili üzrə müəllim tələb olunur."},
+{title:"SMM mütəxəssisi",company:"Digital Media",city:"Bakı",salary:"900-1400 AZN",category:"Marketinq",description:"Sosial media hesablarının idarə olunması."}
+];
+
+let selectedJob="";
+
+function renderJobs(list=jobs){
+const container=document.getElementById("jobList");
+container.innerHTML="";
+document.getElementById("empty").style.display=list.length?"none":"block";
+
+list.forEach((job,index)=>{
+container.innerHTML+=`
+<div class="job">
+<span class="tag">${job.category}</span>
+<h3>${escapeHTML(job.title)}</h3>
+<p class="company">${escapeHTML(job.company)}</p>
+<p class="salary">💰 ${escapeHTML(job.salary)}</p>
+<div class="info">
+📍 ${escapeHTML(job.city)}<br>
+🕒 Tam iş günü<br>
+📋 ${escapeHTML(job.description)}
+</div>
+<button onclick="applyJob(${jobs.indexOf(job)})">Müraciət et →</button>
+</div>`;
+});
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function searchJobs(){
+let text=document.getElementById("searchText").value.toLowerCase();
+let city=document.getElementById("city").value;
+let filtered=jobs.filter(j=>
+(j.title.toLowerCase().includes(text)||j.company.toLowerCase().includes(text))&&
+(!city||j.city===city)
+);
+renderJobs(filtered);
+document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+}
+
+function filterCategory(category){
+document.getElementById("searchText").value="";
+document.getElementById("city").value="";
+renderJobs(jobs.filter(j=>j.category===category));
+document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+}
+
+function showForm(){
+document.getElementById("addForm").style.display="block";
+}
+function hideForm(){
+document.getElementById("addForm").style.display="none";
+}
+
+function addJob(){
+let title=document.getElementById("newTitle").value.trim();
+let company=document.getElementById("newCompany").value.trim();
+let salary=document.getElementById("newSalary").value.trim();
+let description=document.getElementById("newDescription").value.trim();
+
+if(!title||!company||!salary||!description){
+alert("Zəhmət olmasa, bütün xanaları doldurun!");
+return;
+}
+
+jobs.unshift({
+title,company,salary,description,
+city:document.getElementById("newCity").value,
+category:document.getElementById("newCategory").value
+});
+
+renderJobs();
+hideForm();
+alert("Yeni elan siyahıya əlavə edildi!");
+
+document.getElementById("newTitle").value="";
+document.getElementById("newCompany").value="";
+document.getElementById("newSalary").value="";
+document.getElementById("newDescription").value="";
+document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+}
+
+function applyJob(index){
+selectedJob=jobs[index].title;
+document.getElementById("applyTitle").textContent="Vakansiya: "+selectedJob;
+document.getElementById("applyModal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("applyModal").style.display="none";
+}
+
+function submitApplication(){
+let name=document.getElementById("applicant").value.trim();
+let email=document.getElementById("applicantEmail").value.trim();
+let phone=document.getElementById("applicantPhone").value.trim();
+
+if(!name||!email||!phone){
+alert("Ad, e-poçt və telefon nömrəsini daxil edin!");
+return;
+}
+
+alert("Müraciət forması hazırlandı! Bu demo versiyada məlumatlar real şirkətə göndərilmir.");
+closeModal();
+}
+
+renderJobs();
+</script>
+
+</body>
+</html>
+```
